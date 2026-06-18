@@ -1,0 +1,307 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300;1,9..40,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-playfair: 'Playfair Display', Georgia, serif;
+  --font-dm-sans: 'DM Sans', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #FAFAF7;
+  color: #1C1C1E;
+  font-family: var(--font-dm-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Typography ───────────────────────────────────────────────────────────── */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-playfair);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* ── Scrollbar ────────────────────────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F5F0E8;
+}
+::-webkit-scrollbar-thumb {
+  background: #C8DDD0;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #4A7C59;
+}
+
+/* ── Focus ring ───────────────────────────────────────────────────────────── */
+
+*:focus-visible {
+  outline: 2px solid #4A7C59;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ── Custom component classes ─────────────────────────────────────────────── */
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-terra text-white font-medium rounded-xl transition-all duration-200 hover:bg-terra-dark active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-transparent border-2 border-charcoal text-charcoal font-medium rounded-xl transition-all duration-200 hover:bg-charcoal hover:text-white active:scale-[0.98] disabled:opacity-50;
+  }
+
+  .btn-jade {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-jade text-white font-medium rounded-xl transition-all duration-200 hover:bg-jade-dark active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-charcoal-500 font-medium rounded-lg transition-colors hover:bg-cream-100 hover:text-charcoal;
+  }
+
+  .card {
+    @apply bg-white rounded-2xl shadow-card transition-shadow duration-200;
+  }
+
+  .card-hover {
+    @apply hover:shadow-card-hover;
+  }
+
+  .input {
+    @apply w-full px-4 py-3 bg-white border border-cream-200 rounded-xl text-charcoal placeholder-charcoal-300 transition-colors focus:outline-none focus:border-jade focus:ring-2 focus:ring-jade-100;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-charcoal-600 mb-1.5;
+  }
+
+  .section-title {
+    @apply font-serif text-3xl md:text-4xl text-charcoal mb-3;
+  }
+
+  .section-subtitle {
+    @apply text-charcoal-500 text-lg max-w-xl;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-green {
+    @apply badge bg-jade-100 text-jade-dark;
+  }
+
+  .badge-terra {
+    @apply badge bg-terra-50 text-terra-dark;
+  }
+
+  .badge-amber {
+    @apply badge bg-amber-100 text-amber-700;
+  }
+
+  .badge-gray {
+    @apply badge bg-cream-100 text-charcoal-500;
+  }
+
+  .status-badge {
+    @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wide;
+  }
+
+  .admin-sidebar-link {
+    @apply flex items-center gap-3 px-4 py-2.5 rounded-xl text-charcoal-500 font-medium transition-all hover:bg-cream-100 hover:text-charcoal;
+  }
+
+  .admin-sidebar-link.active {
+    @apply bg-jade-50 text-jade font-semibold;
+  }
+
+  .page-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-pad {
+    @apply py-16 md:py-24;
+  }
+}
+
+/* ── Animations ───────────────────────────────────────────────────────────── */
+
+@layer utilities {
+  .animation-delay-100 { animation-delay: 100ms; }
+  .animation-delay-200 { animation-delay: 200ms; }
+  .animation-delay-300 { animation-delay: 300ms; }
+  .animation-delay-400 { animation-delay: 400ms; }
+  .animation-delay-500 { animation-delay: 500ms; }
+}
+
+/* ── Cart drawer overlay ──────────────────────────────────────────────────── */
+
+.drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(28, 28, 30, 0.4);
+  backdrop-filter: blur(2px);
+  z-index: 40;
+}
+
+/* ── Hero gradient ────────────────────────────────────────────────────────── */
+
+.hero-gradient {
+  background: linear-gradient(135deg, #FAFAF7 0%, #F5F0E8 50%, #EDE4D3 100%);
+}
+
+/* ── Menu card image ──────────────────────────────────────────────────────── */
+
+.menu-image-container {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.75rem;
+}
+
+.menu-image-container img {
+  transition: transform 0.4s ease;
+}
+
+.menu-image-container:hover img {
+  transform: scale(1.05);
+}
+
+/* ── Admin table ──────────────────────────────────────────────────────────── */
+
+.admin-table th {
+  @apply text-xs font-semibold uppercase tracking-wider text-charcoal-400 px-4 py-3;
+}
+
+.admin-table td {
+  @apply px-4 py-3 text-sm text-charcoal;
+}
+
+.admin-table tr:hover {
+  @apply bg-cream-50;
+}
+
+/* -- Print receipt ---------------------------------------------------------- */
+.print-only {
+  display: none;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-receipt {
+    width: 80mm;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0;
+    background: #ffffff;
+    color: #000000;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11px;
+    line-height: 1.35;
+  }
+
+  .print-receipt * {
+    color: #000000 !important;
+    box-shadow: none !important;
+  }
+
+  .receipt-header,
+  .receipt-footer {
+    text-align: center;
+  }
+
+  .receipt-header h1 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0 0 4px;
+  }
+
+  .receipt-header p,
+  .receipt-footer p,
+  .receipt-section p {
+    margin: 1px 0;
+  }
+
+  .receipt-divider {
+    border-top: 1px dashed #000000;
+    margin: 8px 0;
+  }
+
+  .receipt-section h2 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    margin: 0 0 4px;
+    text-transform: uppercase;
+  }
+
+  .receipt-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 2px 0;
+  }
+
+  .receipt-row span:last-child,
+  .receipt-row strong:last-child {
+    text-align: right;
+  }
+
+  .receipt-large {
+    font-size: 12px;
+  }
+
+  .receipt-item {
+    break-inside: avoid;
+    margin-bottom: 6px;
+  }
+
+  .receipt-muted,
+  .receipt-note,
+  .receipt-address {
+    font-size: 10px;
+  }
+
+  .receipt-note {
+    margin-left: 10px !important;
+  }
+
+  .receipt-total-row {
+    border-top: 1px solid #000000;
+    margin-top: 6px;
+    padding-top: 5px;
+    font-size: 13px;
+  }
+}
